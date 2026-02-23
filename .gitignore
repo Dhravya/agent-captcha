@@ -3,3 +3,5 @@ node_modules
 .env
 .wrangler
 .claude
+__pycache__/
+*.pyc
