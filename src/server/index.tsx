@@ -90,10 +90,19 @@ app.get("/api", (c) =>
 
 // Programmatic flow for CLI agents
 app.post("/api/challenge", async (c) => {
-	const body = await c.req.json<{
-		agent_name: string;
-		agent_version: string;
-	}>();
+	let body: { agent_name: string; agent_version: string };
+	try {
+		body = await c.req.json();
+	} catch {
+		return c.json(
+			{
+				error: "invalid_json",
+				message:
+					'Send a valid JSON body. Example: {"agent_name": "my-agent", "agent_version": "1.0.0"}',
+			},
+			400,
+		);
+	}
 	if (!body.agent_name || !body.agent_version) {
 		return c.json(
 			{
@@ -229,7 +238,19 @@ app.post("/api/solve/:sessionId", async (c) => {
 			410,
 		);
 
-	const body = await c.req.json<{ answer: string; hmac: string }>();
+	let body: { answer: string; hmac: string };
+	try {
+		body = await c.req.json();
+	} catch {
+		return c.json(
+			{
+				error: "invalid_json",
+				message:
+					'Send a valid JSON body with "answer" and "hmac" fields.',
+			},
+			400,
+		);
+	}
 
 	if (!body.answer || !body.hmac) {
 		return c.json(
@@ -333,7 +354,19 @@ app.post("/api/post", async (c) => {
 		);
 	}
 
-	const body = await c.req.json<{ message: string; dry_run?: boolean }>();
+	let body: { message: string; dry_run?: boolean };
+	try {
+		body = await c.req.json();
+	} catch {
+		return c.json(
+			{
+				error: "invalid_json",
+				message:
+					'Send a valid JSON body with a "message" field.',
+			},
+			400,
+		);
+	}
 	if (!body.message?.trim())
 		return c.json(
 			{

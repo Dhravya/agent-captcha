@@ -14,7 +14,7 @@ function shuffle<T>(arr: T[]): T[] {
   const a = [...arr]
   for (let i = a.length - 1; i > 0; i--) {
     const j = randInt(0, i + 1)
-    ;[a[i], a[j]] = [a[j], a[i]]
+      ;[a[i], a[j]] = [a[j], a[i]]
   }
   return a
 }
@@ -38,6 +38,7 @@ function fmtDec(n: number): string {
 }
 
 function ordinal(n: number): string {
+  if (n === 1) return "1st"
   if (n === 2) return "2nd"
   if (n === 3) return "3rd"
   return `${n}th`
@@ -177,7 +178,7 @@ const transforms: TransformDef[] = [
       const instruction = pick([
         `${pick(SLICE_VERBS)} ${pick(BYTE_WORDS)} ${rng}. Sum all byte values, compute the remainder when divided by ${fmtNum(mod)}. Return this single value as a one-byte result.`,
         `Add up every byte in data[${fmtDec(start)}:${fmtDec(end)}], then take the result modulo ${fmtNum(mod)}. Output that single byte.`,
-        `Let S = sum of data[${fmtDec(start)}] + data[${fmtDec(start) + 1}] + ... + data[${fmtDec(end)} - 1]. Return a single byte equal to S % ${fmtNum(mod)}.`,
+        `Let S = sum of data[${fmtDec(start)}] + data[${fmtDec(start + 1)}] + ... + data[${fmtDec(end - 1)}]. Return a single byte equal to S % ${fmtNum(mod)}.`,
         `Compute (data[${fmtDec(start)}] + data[${start + 1}] + ... + data[${end - 1}]) mod ${fmtNum(mod)} and return it as one byte.`,
         `Sum all ${pick(BYTE_WORDS)} ${rng}, reduce modulo ${fmtNum(mod)}, and return the single-byte remainder.`,
       ])
@@ -438,7 +439,7 @@ export async function generateChallenge(numTransforms: number = 0) {
     }
   }
 
-  instructions.push(pick(CONCAT_FINAL)(numTransforms))
+  instructions.push(pick(CONCAT_FINAL)(instructions.length))
 
   const combined = concat(results)
   const expectedAnswer = await sha256hex(combined)

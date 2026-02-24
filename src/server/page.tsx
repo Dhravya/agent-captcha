@@ -452,6 +452,9 @@ function clientScript(): string {
         }
         btn.textContent = "Refresh";
         btn.disabled = false;
+      }).catch(function() {
+        btn.textContent = "Refresh";
+        btn.disabled = false;
       });
     });
 
