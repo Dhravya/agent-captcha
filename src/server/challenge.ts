@@ -177,7 +177,7 @@ const transforms: TransformDef[] = [
       const instruction = pick([
         `${pick(SLICE_VERBS)} ${pick(BYTE_WORDS)} ${rng}. Sum all byte values, compute the remainder when divided by ${fmtNum(mod)}. Return this single value as a one-byte result.`,
         `Add up every byte in data[${fmtDec(start)}:${fmtDec(end)}], then take the result modulo ${fmtNum(mod)}. Output that single byte.`,
-        `Let S = sum of data[${fmtDec(start)}] + data[${fmtDec(start) + 1}] + ... + data[${fmtDec(end)} - 1]. Return a single byte equal to S % ${fmtNum(mod)}.`,
+        `Let S = sum of data[${fmtDec(start)}] + data[${fmtDec(start + 1)}] + ... + data[${fmtDec(end - 1)}]. Return a single byte equal to S % ${fmtNum(mod)}.`,
         `Compute (data[${fmtDec(start)}] + data[${start + 1}] + ... + data[${end - 1}]) mod ${fmtNum(mod)} and return it as one byte.`,
         `Sum all ${pick(BYTE_WORDS)} ${rng}, reduce modulo ${fmtNum(mod)}, and return the single-byte remainder.`,
       ])
